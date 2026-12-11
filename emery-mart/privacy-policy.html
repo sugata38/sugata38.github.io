@@ -5,23 +5,25 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>プライバシーポリシー - Emery Mart（エメリーマート）</title>
     <link rel="stylesheet" href="../style.css">
+    <link rel="icon" href="logo.svg" type="image/svg+xml">
+    <style>@media (max-width: 600px) { .logo { font-size: 1.05rem; } .logo .logo-sub { display: none; } header .legal-links a { font-size: 0.8rem; white-space: nowrap; } }</style>
 </head>
 <body>
     <header>
         <div class="container nav-content">
-            <a href="index.html" class="logo">Emery Mart（エメリーマート）</a>
+            <a href="index.html" class="logo"><img src="logo.svg" alt="Emery Mart ロゴ" width="36" height="36">Emery Mart<span class="logo-sub">（エメリーマート）</span></a>
         </div>
     </header>
     <main class="container" style="padding-top: 120px; padding-bottom: 4rem; max-width: 800px;">
         <h1 style="font-size: clamp(2rem, 4vw, 3rem); margin-bottom: 1rem;">プライバシーポリシー</h1>
-        <p>エメリーマート（以下「当事業者」）は、Amazon出品者向けアプリ Sedlee AI、ResearchDeck、NETSEAリサーチ、Selltana（以下「本アプリ」）における情報の取り扱いを定めます。</p>
-        <p>最終更新日: 2026年10月1日</p>
+        <p>エメリーマート（以下「当事業者」）は、Amazon出品者向けアプリ Sedlee AI、ResearchDeck、Emery Mart NETSEAリサーチ（以下「本アプリ」）における情報の取り扱いを定めます。</p>
+        <p>最終更新日: 2026年12月12日</p>
 
         <h2 style="font-size: 1.6rem; margin-top: 2.5rem;">1. 取得する情報</h2>
         <p>出品者本人が本アプリを認可した範囲で、次の情報を扱います。</p>
         <ul>
             <li>Amazonの商品情報、現在価格、販売順位、出品制限、販売手数料とFBA手数料の見積もり</li>
-            <li>出品一覧、在庫数、注文の金額と数量（Selltana）</li>
+            <li>その出品者自身の出品とFBA在庫数（Sedlee AI）</li>
             <li>利用者が入力した仕入れ値、JANコード、ASIN</li>
             <li>NETSEAのJANコードと卸価格、楽天市場の価格とポイント、Yahoo!ショッピングの価格</li>
             <li>出品者が履歴の取得を選んだときのKeepaの価格履歴</li>
@@ -29,22 +31,34 @@
         <p>購入者の氏名、住所、支払情報は取得しません。カメラ映像は、Sedlee AIがバーコードを読む間だけ使い、保存しません。</p>
 
         <h2 style="font-size: 1.6rem; margin-top: 2.5rem;">2. 利用目的</h2>
-        <p>取得した情報は、認可した出品者本人の仕入れ判断、粗利の表示、出品の作成、価格と在庫の更新、利益計算に使います。他の出品者への提供、販売、広告には使いません。</p>
+        <p>取得した情報は、認可した出品者本人の仕入れ判断と粗利の表示に使います。出品の作成や変更、注文の取得は行いません。他の出品者への提供、販売、広告には使いません。</p>
 
         <h2 style="font-size: 1.6rem; margin-top: 2.5rem;">3. 保管</h2>
         <ul>
             <li>Sedlee AIの接続情報は、利用者のiPhoneのキーチェーンに保存します。スキャン結果はその端末内に残します。</li>
             <li>ResearchDeckの接続情報と表示結果は、利用者のブラウザ内に残します。</li>
-            <li>NETSEAリサーチの結果は、利用者の作業環境に残します。</li>
-            <li>Selltanaの出品、在庫、注文金額は、CloudflareのD1に保存します。Cloudflareは保管先であり、そのデータを独自の目的では使いません。</li>
+            <li>Emery Mart NETSEAリサーチの結果は、利用者の作業環境に残します。</li>
+            <li>当事業者のサーバーには、Amazonの情報を保存しません。</li>
         </ul>
-        <p>通信はHTTPSで暗号化します。認証情報は公開リポジトリに置きません。</p>
+        <p>情報は次の方法で保護します。</p>
+        <ul>
+            <li>通信はすべてHTTPSで暗号化します。</li>
+            <li>Amazonの接続情報は、iPhoneではキーチェーン（端末の暗号化された保管領域）に保存し、他のアプリからは読めません。</li>
+            <li>認証情報は、ソースコードや公開リポジトリに置かず、アプリにも埋め込みません。</li>
+            <li>開発と運用に使う端末は、ディスクの暗号化、ファイアウォール、自動のセキュリティ更新を有効にしています。</li>
+            <li>Amazonの情報に触れられるのは事業主本人だけです。</li>
+        </ul>
 
         <h2 style="font-size: 1.6rem; margin-top: 2.5rem;">4. 第三者への提供</h2>
-        <p>Amazonの情報を、他の出品者や外部の事業者の利用目的で渡すことはありません。利用者が自分で選んだKeepa、楽天市場、Yahoo!ショッピング、NETSEA、AI提供者へ、その利用者の操作に応じて必要なデータが送信されることがあります。</p>
+        <p>Amazonの情報を、他の出品者や外部の事業者の利用目的で渡すことはありません。利用者の操作に応じて、次の送信を行います。</p>
+        <ul>
+            <li>Sedlee AIで仕入れ判定のAI機能を使うとき、その商品の商品名、ブランド、カテゴリ、価格、手数料などの数値と価格推移のグラフを、判定のためにOpenAI（米国）のAPIへ送ります。OpenAIは、APIで受け取ったデータを既定ではモデルの学習に使いません。不正利用の監視のため、OpenAIの規約にもとづいて一定期間保持されることがあります。購入者の個人情報は送りません。</li>
+            <li>価格履歴を取得するときは、利用者自身のKeepaキーでKeepaへ商品コードを送ります。</li>
+            <li>仕入れ値を比べるときは、楽天市場、Yahoo!ショッピング、NETSEAへ商品コードや検索語を送ります。</li>
+        </ul>
 
         <h2 style="font-size: 1.6rem; margin-top: 2.5rem;">5. 保管期間と削除</h2>
-        <p>端末内のデータは、アプリの削除または利用者の操作で消えます。Selltanaに保存したデータは、利用者からの連絡後、合理的な期間内に削除します。法令で保管が必要な場合を除きます。</p>
+        <p>端末内のデータは、アプリの削除または利用者の操作で消えます。利用者はいつでも、Amazon側で本アプリの認可を取り消せます。取り消したあとは、本アプリはその出品者の情報を取得できません。</p>
 
         <h2 style="font-size: 1.6rem; margin-top: 2.5rem;">6. インシデント</h2>
         <p>Amazonの情報に関わる事故を検知したときは、当事業者の担当者（事業主本人）が、該当する認可の無効化、認証情報の交換、影響範囲の記録を行います。検知から24時間以内に security@amazon.com へ通知します。この手順は6か月ごとに見直します。</p>
