@@ -130,10 +130,20 @@
             <ul>
                 <li><strong>宿題の画像データおよび学年設定：</strong>撮影した宿題の写真および設定された学年情報は、AI（Gemini API）によるヒント／教え方ガイドを生成するためにAPIサーバー（shukudai-api.vercel.app）へ一時的に送信されます。送信されたデータはAI処理完了後に即時破棄され、サーバー上に保存されたり、モデルの学習に利用されたりすることはありません。</li>
                 <li><strong>デバイス識別子（IDFV）：</strong>サービスの安定運用（APIのレート制限管理）および最低限の利用状況の把握のため、Appleが提供するベンダー識別子（identifierForVendor）を送信する場合があります。この識別子から個人を特定することはできません。</li>
-                <li><strong>利用イベント：</strong>起動、撮影開始、ヒント表示、課金画面の表示など、個人を特定しないイベント名をAPIサーバーへ送信し、サービスの品質改善に使います。氏名・メールアドレス・宿題の本文は送りません。</li>
+                <li><strong>利用イベント：</strong>起動、撮影開始、ヒント表示、課金画面の表示、購入の開始・完了・キャンセル（プランの種類を含む）などの記録を、上記のデバイス識別子（IDFV）とともにAPIサーバーへ送信し、サービスの品質改善に使います。氏名・メールアドレス・宿題の本文は送りません。</li>
                 <li><strong>利用履歴：</strong>過去の質問履歴および設定された学年情報は、お使いのデバイス内（ローカル）に保存されます。</li>
                 <li><strong>アプリ内課金（StoreKit）：</strong>プレミアムプランの購入処理および復元のために、Appleが提供するStoreKitを使用します。決済処理はすべてAppleを通じて安全に行われ、開発者がクレジットカード情報などの個人決済情報を収集・保持することはありません。購入は保護者のApple ID（Face ID / パスコード）で行います。</li>
-                <li><strong>広告配信（Google AdMob）：</strong>無料版では、ホーム画面・設定画面と、保護者モードのヒント画面の下部にバナー広告を表示します。子どもモードのヒント画面には表示しません（プレミアムプランでは表示しません）。お子さまが使うアプリとして、パーソナライズ広告は使いません。広告識別子（IDFA）を使ったトラッキングは行いません。</li>
+                <li><strong>広告配信（Google AdMob）：</strong>無料版では、ホーム画面・設定画面と、保護者モードのヒント画面の下部にバナー広告を表示します。子どもモードのヒント画面には表示しません（プレミアムプランでは表示しません）。お子さまが使うアプリとして、パーソナライズ広告は使いません。広告識別子（IDFA）を使ったトラッキングは行いません。
+                    <p>Google AdMob の SDK は、広告の配信と効果の測定、利用状況の分析、不具合の診断のために、次のデータを自動的に収集し、Google に送信することがあります。</p>
+                    <ul>
+                        <li>端末の識別子（アプリや開発者ごとに割り当てられる識別子など。広告識別子（IDFA）は使いません）</li>
+                        <li>おおよその場所（IP アドレスから推定した地域など。本アプリが GPS などの位置情報を取得することはありません）</li>
+                        <li>広告データ（表示された広告など）</li>
+                        <li>アプリの操作（起動、タップ、動画広告の視聴など）</li>
+                        <li>診断データ（クラッシュ情報、起動時間などのパフォーマンスデータ、その他の診断情報）</li>
+                    </ul>
+                    <p>クラッシュ情報とその他の診断情報を除くデータは、識別子などを通じて、お使いの端末や利用者に関連付けられる場合があります。プレミアムプランでは広告を表示しませんが、アプリの起動時に SDK が動作するため、診断情報などが送信される場合があります。宿題の写真が広告のために送信されることはありません。</p>
+                </li>
             </ul>
 
             <h2>AI（人工知能）の利用について</h2>
@@ -156,7 +166,7 @@
 
             <h2>お子様のプライバシー</h2>
             <p>本アプリは小学1年生から中学3年生の宿題を想定しています。子ども本人がヒントを見ながら使うことができます。課金と広告の設定は保護者の方にお願いします。</p>
-            <p>宿題の写真に、氏名・学校名・顔写真などの個人情報が写り込まないようご注意ください。広告は無料版の画面下部のバナーのみで、子ども向けの取り扱い（非パーソナライズ）として配信します。</p>
+            <p>宿題の写真に、氏名・学校名・顔写真などの個人情報が写り込まないようご注意ください。広告は無料版の画面下部のバナーのみで、子ども向けの取り扱い（非パーソナライズ）として配信します。お子さまが使う場合も、上記「広告配信（Google AdMob）」のデータが Google に送信されることがあります。</p>
 
             <h2>プライバシーポリシーの変更</h2>
             <p>本プライバシーポリシーは、必要に応じて更新されることがあります。変更があった場合は、本ページにて通知します。</p>
@@ -184,10 +194,20 @@
             <ul>
                 <li><strong>Homework Images and Grade Levels:</strong> Photos of homework and configured grade levels are transmitted to our API server (shukudai-api.vercel.app) to generate hints or teaching guides via Gemini API. These data are discarded immediately after processing and are never stored on the server or used for training models.</li>
                 <li><strong>Device Identifier (IDFV):</strong> A device-specific identifier (identifierForVendor) may be sent to enforce rate limits and understand basic usage. This identifier cannot identify individuals.</li>
-                <li><strong>Usage Events:</strong> Non-identifying event names such as app open, capture start, hint shown, and paywall shown are sent to the API server to improve the service. We do not send names, email addresses, or the text of homework answers.</li>
+                <li><strong>Usage Events:</strong> Records of events such as app open, capture start, hint shown, paywall shown, and purchase started, completed, or canceled (including the plan type) are sent to the API server together with the device identifier (IDFV) above to improve the service. We do not send names, email addresses, or the text of homework answers.</li>
                 <li><strong>Usage History:</strong> Past question history and configured grade levels are stored on your device (locally).</li>
                 <li><strong>In-App Purchases (StoreKit):</strong> We use Apple's StoreKit to process and restore premium plan purchases. All transactions are securely processed by Apple. The developer does not collect or store any payment information. Purchases require a parent or guardian's Apple ID (Face ID / passcode).</li>
-                <li><strong>Advertisements (Google AdMob):</strong> For free users, banner ads appear at the bottom of the home and Settings screens, and of the hint screen in parent mode only (no ads on the hint screen in child mode, and no ads for Premium users). Ads are treated as child-directed (non-personalized). We do not use IDFA tracking.</li>
+                <li><strong>Advertisements (Google AdMob):</strong> For free users, banner ads appear at the bottom of the home and Settings screens, and of the hint screen in parent mode only (no ads on the hint screen in child mode, and no ads for Premium users). Ads are treated as child-directed (non-personalized). We do not use IDFA tracking.
+                    <p>To deliver and measure ads, analyze usage, and diagnose issues, the Google AdMob SDK may automatically collect the following data and send it to Google:</p>
+                    <ul>
+                        <li>Device identifiers (such as identifiers assigned per app or developer; the IDFA is not used)</li>
+                        <li>Approximate location (such as the region estimated from your IP address; the App itself does not access GPS or other location services)</li>
+                        <li>Advertising data (such as the ads you have seen)</li>
+                        <li>App interactions (such as app launches, taps, and video ad views)</li>
+                        <li>Diagnostic data (crash information, performance data such as launch time, and other diagnostics)</li>
+                    </ul>
+                    <p>Except for crash information and other diagnostics, this data may be linked to your device or to you through identifiers. The premium plan shows no ads, but because the SDK runs when the App launches, diagnostics and similar data may still be sent. Homework photos are never sent for advertising.</p>
+                </li>
             </ul>
 
             <h2>Use of AI (Artificial Intelligence)</h2>
@@ -210,7 +230,7 @@
 
             <h2>Children's Privacy</h2>
             <p>The App is intended for homework from 1st grade elementary through 3rd year of junior high. Children may use the hint screens themselves. Parents or guardians should manage purchases and ad settings.</p>
-            <p>Please avoid photographing personal information such as names, school names, or faces. Ads appear only as banners at the bottom of the screen for free users and are served as child-directed, non-personalized ads.</p>
+            <p>Please avoid photographing personal information such as names, school names, or faces. Ads appear only as banners at the bottom of the screen for free users and are served as child-directed, non-personalized ads. The data listed under "Advertisements (Google AdMob)" above may be sent to Google when a child uses the App as well.</p>
 
             <h2>Changes to This Policy</h2>
             <p>This Privacy Policy may be updated as needed. Any changes will be posted on this page.</p>
