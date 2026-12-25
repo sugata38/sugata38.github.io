@@ -119,7 +119,7 @@
         <div id="pp-japanese">
             <h1>プライバシーポリシー</h1>
             <p class="app-name">宿題おしえて</p>
-            <p class="updated">最終更新日: 2026年12月24日</p>
+            <p class="updated">最終更新日: 2026年12月25日</p>
 
             <h2>はじめに</h2>
             <p>宿題おしえて（以下「本アプリ」）は、ユーザーのプライバシーを尊重し、個人情報の保護に努めています。本プライバシーポリシーは、本アプリにおけるデータの取り扱いについて説明します。</p>
@@ -128,7 +128,7 @@
             <h2>収集・利用するデータ</h2>
             <p>本アプリは、不要な個人情報の収集は行いません。ただし、アプリの機能提供、品質向上、および広告配信のために以下のデータを一時的またはデバイス内に保存・送信する場合があります。</p>
             <ul>
-                <li><strong>宿題の画像データおよび学年設定：</strong>撮影した宿題の写真および設定された学年情報は、AI（Gemini API）によるヒント／教え方ガイドを生成するためにAPIサーバー（shukudai-api.vercel.app）へ一時的に送信されます。送信されたデータはAI処理完了後に即時破棄され、サーバー上に保存されたり、モデルの学習に利用されたりすることはありません。</li>
+                <li><strong>宿題の画像データおよび学年設定：</strong>撮影した宿題の写真および設定された学年情報は、AI（Gemini API）によるヒント／教え方ガイドを生成するためにAPIサーバー（バージョン 2.5.2 以降は shukudai-api.sugata38.workers.dev、2.5.1 以前は shukudai-api.vercel.app）へ一時的に送信されます。送信されたデータはAI処理完了後に即時破棄され、サーバー上に保存されたり、モデルの学習に利用されたりすることはありません。</li>
                 <li><strong>デバイス識別子（IDFV）：</strong>サービスの安定運用（APIのレート制限管理）および最低限の利用状況の把握のため、Appleが提供するベンダー識別子（identifierForVendor）を送信する場合があります。この識別子から個人を特定することはできません。</li>
                 <li><strong>利用イベント：</strong>起動、撮影開始、ヒント表示、課金画面の表示、購入の開始・完了・キャンセル（プランの種類を含む）などの記録を、上記のデバイス識別子（IDFV）とともにAPIサーバーへ送信し、サービスの品質改善に使います。氏名・メールアドレス・宿題の本文は送りません。</li>
                 <li><strong>利用履歴：</strong>過去の質問履歴および設定された学年情報は、お使いのデバイス内（ローカル）に保存されます。</li>
@@ -183,7 +183,7 @@
         <div id="pp-english">
             <h1>Privacy Policy</h1>
             <p class="app-name">Shukudai Oshiete (Homework Helper)</p>
-            <p class="updated">Last updated: December 24, 2026</p>
+            <p class="updated">Last updated: December 25, 2026</p>
 
             <h2>Introduction</h2>
             <p>Shukudai Oshiete ("the App") respects your privacy and is committed to protecting your personal information. This Privacy Policy explains how the App handles your data.</p>
@@ -192,7 +192,7 @@
             <h2>Data Collection and Usage</h2>
             <p>The App respects your privacy. While we do not collect personal information, we use third-party services and temporary transmissions to provide app functionality, manage usage, and deliver advertisements.</p>
             <ul>
-                <li><strong>Homework Images and Grade Levels:</strong> Photos of homework and configured grade levels are transmitted to our API server (shukudai-api.vercel.app) to generate hints or teaching guides via Gemini API. These data are discarded immediately after processing and are never stored on the server or used for training models.</li>
+                <li><strong>Homework Images and Grade Levels:</strong> Photos of homework and configured grade levels are transmitted to our API server (shukudai-api.sugata38.workers.dev in version 2.5.2 and later; shukudai-api.vercel.app in version 2.5.1 and earlier) to generate hints or teaching guides via Gemini API. These data are discarded immediately after processing and are never stored on the server or used for training models.</li>
                 <li><strong>Device Identifier (IDFV):</strong> A device-specific identifier (identifierForVendor) may be sent to enforce rate limits and understand basic usage. This identifier cannot identify individuals.</li>
                 <li><strong>Usage Events:</strong> Records of events such as app open, capture start, hint shown, paywall shown, and purchase started, completed, or canceled (including the plan type) are sent to the API server together with the device identifier (IDFV) above to improve the service. We do not send names, email addresses, or the text of homework answers.</li>
                 <li><strong>Usage History:</strong> Past question history and configured grade levels are stored on your device (locally).</li>
